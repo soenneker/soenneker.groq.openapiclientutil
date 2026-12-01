@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Groq.HttpClients" Version="11.0.110" />
-        <PackageReference Include="Soenneker.Groq.OpenApiClient" Version="11.0.75" />
+        <PackageReference Include="Soenneker.Groq.HttpClients" Version="11.0.112" />
+        <PackageReference Include="Soenneker.Groq.OpenApiClient" Version="11.0.76" />
     </ItemGroup>
 </Project>
