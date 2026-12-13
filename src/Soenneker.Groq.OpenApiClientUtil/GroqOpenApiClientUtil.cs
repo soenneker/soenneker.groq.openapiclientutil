@@ -18,9 +18,10 @@ public sealed class GroqOpenApiClientUtil : IGroqOpenApiClientUtil
 
     public GroqOpenApiClientUtil(IGroqOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<GroqOpenApiClient>(async token =>
+        _client = new AsyncSingleton<GroqOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IGroqOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
