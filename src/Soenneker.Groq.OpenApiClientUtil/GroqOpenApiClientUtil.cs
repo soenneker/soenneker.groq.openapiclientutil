@@ -14,6 +14,7 @@ namespace Soenneker.Groq.OpenApiClientUtil;
 /// <inheritdoc cref="IGroqOpenApiClientUtil" />
 public sealed class GroqOpenApiClientUtil : IGroqOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<GroqOpenApiClient> _client;
 
     public GroqOpenApiClientUtil(IGroqOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class GroqOpenApiClientUtil : IGroqOpenApiClientUtil
             var clientProvider = (IGroqOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new GroqOpenApiClient(requestAdapter);
         });
